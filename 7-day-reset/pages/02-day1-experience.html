@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 1: The Chaos Audit - F&B Playbook</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background: #0f1419;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        /* Header */
+        header {
+            padding: 24px 0;
+            background: #0f1419;
+            border-bottom: 1px solid #2a3a4a;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+        
+        .logo span {
+            color: #d4af37;
+        }
+        
+        .progress {
+            font-size: 14px;
+            color: #8a9aaa;
+            font-weight: 500;
+        }
+        
+        /* Main Content */
+        main {
+            padding: 80px 0;
+        }
+        
+        .day-header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #2a3a4a;
+        }
+        
+        .day-badge {
+            display: inline-block;
+            background: transparent;
+            padding: 8px 16px;
+            border: 1px solid #d4af37;
+            border-radius: 2px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #d4af37;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
+        
+        .day-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            color: #ffffff;
+            letter-spacing: -1px;
+        }
+        
+        .day-header p {
+            font-size: 18px;
+            color: #b0b8c0;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        
+        /* Intro Section */
+        .intro-section {
+            background: #162a3a;
+            padding: 50px;
+            border: 1px solid #2a4a5a;
+            border-radius: 4px;
+            margin-bottom: 60px;
+        }
+        
+        .intro-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #d4af37;
+        }
+        
+        .intro-section p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #b0b8c0;
+        }
+        
+        /* Task Section */
+        .task-section {
+            background: #1a2f3f;
+            border-left: 4px solid #d4af37;
+            padding: 40px;
+            border-radius: 2px;
+            margin-bottom: 60px;
+        }
+        
+        .task-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #d4af37;
+        }
+        
+        .task-section p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #b0b8c0;
+            margin-bottom: 16px;
+        }
+        
+        .task-section strong {
+            color: #ffffff;
+        }
+        
+        /* Framework Section */
+        .framework {
+            margin-bottom: 60px;
+        }
+        
+        .framework h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #ffffff;
+        }
+        
+        .framework-items {
+            display: grid;
+            gap: 32px;
+        }
+        
+        .framework-item {
+            background: #1a2f3f;
+            padding: 40px;
+            border: 1px solid #2a4a5a;
+            border-radius: 4px;
+            border-left: 4px solid #d4af37;
+        }
+        
+        .framework-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #d4af37;
+        }
+        
+        .framework-item p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #8a9aaa;
+        }
+        
+        /* Next Steps */
+        .next-steps {
+            background: #1a2f3f;
+            padding: 50px;
+            border: 1px solid #2a4a5a;
+            border-radius: 4px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .next-steps h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+        
+        .next-steps p {
+            font-size: 16px;
+            color: #b0b8c0;
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+        
+        .next-button {
+            display: inline-block;
+            padding: 16px 40px;
+            background: #d4af37;
+            color: #0f1419;
+            text-decoration: none;
+            border-radius: 2px;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .next-button:hover {
+            background: #e5c158;
+            transform: translateY(-2px);
+        }
+        
+        /* Footer */
+        footer {
+            background: #0a0f14;
+            padding: 40px 0;
+            border-top: 1px solid #2a3a4a;
+            text-align: center;
+            color: #5a6a7a;
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .day-header h1 {
+                font-size: 32px;
+            }
+            
+            .day-header p {
+                font-size: 16px;
+            }
+            
+            .framework h2,
+            .next-steps h2 {
+                font-size: 24px;
+            }
+            
+            .framework-item,
+            .intro-section,
+            .task-section,
+            .next-steps {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">F&B <span>PLAYBOOK</span></div>
+                <div class="progress">Day 1 of 7</div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Day Header -->
+            <div class="day-header">
+                <div class="day-badge">Day 1: The Diagnostic</div>
+                <h1>The Chaos Audit</h1>
+                <p>Identify exactly where your operation breaks under pressure by scoring the systems that matter most.</p>
+            </div>
+            
+            <!-- Intro Section -->
+            <section class="intro-section">
+                <h2>Here's What's Happening Today</h2>
+                <p>Most operators know their restaurant is chaotic, but they don't know exactly where the breakdown happens. They blame staff. They blame systems. They blame themselves. The truth: chaos occurs when there's a lack of structure that can withstand peak-hour pressure. Today, you're going to find the exact pressure points so you can fix them with precision.</p>
+            </section>
+            
+            <!-- Task Section -->
+            <section class="task-section">
+                <h3>Your Task for Today</h3>
+                <p><strong>Observe one full shift—from pre-service through close—without intervening unless absolutely necessary.</strong></p>
+                <p>You're not managing today. You're watching. You're listening. You're taking notes on where the operation struggles. Use the framework below to score three critical areas: your pre-shift routine, your floor leadership, and your communication handoffs.</p>
+                <p style="margin-top: 24px; padding-top: 24px; border-top: 1px solid #2a4a5a;"><strong>This isn't about blame. It's about clarity.</strong> Once you know exactly where the breakdown happens, you can build the systems to prevent it.</p>
+            </section>
+            
+            <!-- Framework -->
+            <section class="framework">
+                <h2>The Three Pressure Points</h2>
+                <div class="framework-items">
+                    <div class="framework-item">
+                        <h3>Pre-Shift Routines</h3>
+                        <p>Does your team have a structured pre-shift meeting? Are objectives clear? Are roles assigned before service begins? Score 1-5: How dialed in is this?</p>
+                    </div>
+                    <div class="framework-item">
+                        <h3>Floor Leadership</h3>
+                        <p>Do you have a clear position on the floor? Do you know what to watch for? Do you step in at the right moments? Score 1-5: How confident is your leadership presence?</p>
+                    </div>
+                    <div class="framework-item">
+                        <h3>Communication Handoffs</h3>
+                        <p>Does your team speak the same language? Are messages clear? Do instructions get repeated or misunderstood? Score 1-5: How aligned is your communication?</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Next Steps -->
+            <section class="next-steps">
+                <h2>What Comes Next</h2>
+                <p>Once you've completed your Chaos Audit, you'll have a clear picture of where to focus your energy. Tomorrow, in Day 2, we'll tackle the Pre-Shift Reset—the template that eliminates chaos before it starts.</p>
+                <button class="next-button" onclick="handleNextDay()">I've Completed My Audit — Ready for Day 2</button>
+            </section>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 F&B Playbook. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        function handleNextDay() {
+            alert('Great! Check your email for Day 2: The Pre-Shift Reset.');
+        }
+    </script>
+</body>
+</html>

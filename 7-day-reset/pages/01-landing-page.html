@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7-Day Service Reset - F&B Playbook</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background: #0f1419;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        /* Header */
+        header {
+            padding: 24px 0;
+            background: #0f1419;
+            border-bottom: 1px solid #2a3a4a;
+        }
+        
+        .logo-container {
+            max-width: 200px;
+        }
+        
+        .logo-container img {
+            width: 100%;
+            height: auto;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(rgba(15, 20, 25, 0.85), rgba(15, 20, 25, 0.85)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23162a3a" width="1200" height="600"/><path fill="%231a3a4a" d="M0 300 Q300 250 600 300 T1200 300 L1200 600 L0 600 Z" opacity="0.3"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            line-height: 1.2;
+            color: #ffffff;
+            letter-spacing: -1px;
+        }
+        
+        .hero h1 .accent {
+            color: #d4af37;
+        }
+        
+        .hero .subheadline {
+            font-size: 20px;
+            color: #b0b8c0;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Pain Section */
+        .pain-section {
+            background: #162a3a;
+            padding: 80px 0;
+            margin: 60px 0;
+            border-top: 1px solid #2a3a4a;
+            border-bottom: 1px solid #2a3a4a;
+        }
+        
+        .pain-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #ffffff;
+            text-align: center;
+        }
+        
+        .pain-intro {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #b0b8c0;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        /* What You Get Section */
+        .what-you-get {
+            padding: 80px 0;
+        }
+        
+        .what-you-get h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 60px;
+            text-align: center;
+            color: #ffffff;
+        }
+        
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+        
+        .day-card {
+            background: #1a2f3f;
+            border: 1px solid #2a4a5a;
+            border-radius: 4px;
+            padding: 32px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .day-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: #d4af37;
+        }
+        
+        .day-card:hover {
+            border-color: #d4af37;
+            background: #1f3a4f;
+        }
+        
+        .day-card .day-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #d4af37;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        
+        .day-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+        
+        .day-card p {
+            font-size: 15px;
+            color: #8a9aaa;
+            line-height: 1.7;
+        }
+        
+        /* Why This Matters */
+        .why-matters {
+            background: #162a3a;
+            padding: 80px 0;
+            margin: 60px 0;
+            border-top: 1px solid #2a3a4a;
+            border-bottom: 1px solid #2a3a4a;
+        }
+        
+        .why-matters h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #ffffff;
+        }
+        
+        .why-matters-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #b0b8c0;
+            text-align: center;
+        }
+        
+        /* Trust Section */
+        .trust-section {
+            padding: 80px 0;
+        }
+        
+        .trust-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #ffffff;
+        }
+        
+        .trust-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #b0b8c0;
+            text-align: center;
+        }
+        
+        .trust-content strong {
+            color: #d4af37;
+        }
+        
+        /* Bridge Section */
+        .bridge-section {
+            background: #1a2f3f;
+            border: 1px solid #2a4a5a;
+            padding: 32px;
+            border-radius: 4px;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+        
+        .bridge-section p {
+            font-size: 14px;
+            color: #8a9aaa;
+            line-height: 1.7;
+        }
+        
+        .bridge-section strong {
+            color: #d4af37;
+        }
+        
+        /* Form Section */
+        .form-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .form-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+        
+        .form-section .form-subtitle {
+            font-size: 18px;
+            color: #b0b8c0;
+            margin-bottom: 50px;
+        }
+        
+        .form-container {
+            max-width: 450px;
+            margin: 0 auto;
+            background: #1a2f3f;
+            padding: 50px;
+            border: 1px solid #2a4a5a;
+            border-radius: 4px;
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #ffffff;
+            font-size: 14px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #2a4a5a;
+            background: #0f1419;
+            border-radius: 2px;
+            font-size: 14px;
+            font-family: inherit;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+        
+        .form-group input::placeholder {
+            color: #5a6a7a;
+        }
+        
+        .cta-button {
+            width: 100%;
+            padding: 16px 24px;
+            background: #d4af37;
+            color: #0f1419;
+            border: none;
+            border-radius: 2px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .cta-button:hover {
+            background: #e5c158;
+            transform: translateY(-2px);
+        }
+        
+        /* Footer */
+        footer {
+            background: #0a0f14;
+            padding: 40px 0;
+            border-top: 1px solid #2a3a4a;
+            text-align: center;
+            color: #5a6a7a;
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero .subheadline {
+                font-size: 16px;
+            }
+            
+            .pain-section h2,
+            .what-you-get h2,
+            .why-matters h2,
+            .trust-section h2,
+            .form-section h2 {
+                font-size: 28px;
+            }
+            
+            .days-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 230'%3E%3Ctext x='50' y='150' font-family='Playfair Display, serif' font-size='120' font-weight='700' fill='%23d4af37'%3EF%26B%3C/text%3E%3Ctext x='50' y='220' font-family='Inter, sans-serif' font-size='40' font-weight='700' fill='%23ffffff'%3EPLAYBOOK%3C/text%3E%3C/svg%3E" alt="F&B Playbook">
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1>FIX THE <span class="accent">CHAOS.</span><br>RECLAIM <span class="accent">CONTROL</span> OF YOUR FLOOR.</h1>
+            <p class="subheadline">A 7-day guided reset that identifies where your operation breaks under pressure and gives you the systems to lead with confidence.</p>
+        </div>
+    </section>
+    
+    <!-- Pain Section -->
+    <section class="pain-section">
+        <div class="container">
+            <h2>Chaos Is a Systems Problem</h2>
+            <p class="pain-intro">Most operators mistake service breakdowns for bad staff. The truth: chaos occurs when there is a lack of structure that can withstand peak-hour pressure. Your team isn't the problem. Your systems are.</p>
+        </div>
+    </section>
+    
+    <!-- What You Get -->
+    <section class="what-you-get">
+        <div class="container">
+            <h2>What You'll Get Over 7 Days</h2>
+            <div class="days-grid">
+                <div class="day-card">
+                    <div class="day-label">Day 1</div>
+                    <h3>The Chaos Audit</h3>
+                    <p>Identify exactly where your operation breaks first by scoring pre-shift routines, floor leadership, and communication.</p>
+                </div>
+                <div class="day-card">
+                    <div class="day-label">Day 2</div>
+                    <h3>The Pre-Shift Reset</h3>
+                    <p>Eliminate chaos before it starts using a template to define shift objectives, focus points, and staffing assignments.</p>
+                </div>
+                <div class="day-card">
+                    <div class="day-label">Day 3</div>
+                    <h3>Floor Command Framework</h3>
+                    <p>Transition from "firefighter" to "leader" by establishing where to stand, what to watch, and when to step in.</p>
+                </div>
+                <div class="day-card">
+                    <div class="day-label">Day 4</div>
+                    <h3>Standardized Communication</h3>
+                    <p>Use specific script packs for line checks, manager huddles, and guest recovery to ensure unified language under pressure.</p>
+                </div>
+                <div class="day-card">
+                    <div class="day-label">Day 5</div>
+                    <h3>Accountability Without Drama</h3>
+                    <p>Implement a simple tracker for commitments and deadlines to ensure follow-through without emotional confrontation.</p>
+                </div>
+                <div class="day-card">
+                    <div class="day-label">Day 6</div>
+                    <h3>Confident Service Recovery</h3>
+                    <p>Follow the "Playcard" to acknowledge, own, and resolve guest issues, turning mistakes into training moments.</p>
+                </div>
+                <div class="day-card">
+                    <div class="day-label">Day 7</div>
+                    <h3>The 30-Day Action Plan</h3>
+                    <p>Consolidate the week's wins into a repeatable operating plan that identifies the top 3 operational fixes and assigns owners.</p>
+                </div>
+            </div>
+            
+            <!-- Bridge Section -->
+            <div class="bridge-section">
+                <p>The 7-Day Service Reset is your <strong>entry point into F&B Playbook</strong>. After you complete it, you'll understand exactly where to focus—and which F&B Playbook membership, training, or team solution is the right next step for your operation.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Why This Matters -->
+    <section class="why-matters">
+        <div class="container">
+            <h2>Why This Matters</h2>
+            <div class="why-matters-content">
+                <p>Most operators know their restaurant is chaotic, but they don't know where to start fixing it. This reset gives you clarity first, then systems. You'll spend 7 days identifying your real pressure points—not guessing. That clarity is the foundation for everything that comes next.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Trust Section -->
+    <section class="trust-section">
+        <div class="container">
+            <h2>Why Trust F&B Playbook</h2>
+            <div class="trust-content">
+                <p>At F&B Playbook, we don't just talk about restaurant operations—we live them. <strong>Matt Mascali</strong> and the team have been in the trenches, building systems that actually work for independent operators. We know what it takes to turn a reactive, owner-dependent restaurant into a structured, predictable, leader-led business.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Form Section -->
+    <section class="form-section">
+        <div class="container">
+            <h2>Get the Free 7-Day Reset</h2>
+            <p class="form-subtitle">Start today. No credit card required.</p>
+            <div class="form-container">
+                <form id="resetForm">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="firstName" placeholder="Your first name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                    </div>
+                    <button type="submit" class="cta-button">Get the Free 7-Day Reset</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 F&B Playbook. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        document.getElementById('resetForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you! Check your email for Day 1 of your 7-Day Service Reset.');
+        });
+    </script>
+</body>
+</html>
